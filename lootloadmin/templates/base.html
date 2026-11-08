@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%block seo%}
+    {%endblock%}
+</head>
+<body>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+
+<header class="topbar">
+  <label for="nav-toggle" class="hamburger" aria-label="Open or close menu">
+    <span></span><span></span><span></span>
+  </label>
+  <a href="/" class="brand">Admin Panel</a>
+  <span class="user">Admin</span>
+</header>
+
+<nav class="sidebar" aria-label="Main menu">
+  <ul class="menu">
+    <li>
+      <a href="{{ url_for('index') }}"
+               {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>
+                Dashboard
+      </a></li>
+    </li>
+    <li>
+      <a href="{{ url_for('store') }}"
+               {% if request.endpoint == 'store' %}aria-current="page"{% endif %}>
+                Stores
+      </a></li>
+    <li>
+      <a href="{{ url_for('links') }}"
+               {% if request.endpoint == 'links' %}aria-current="page"{% endif %}>
+                Links
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<label for="nav-toggle" class="overlay" aria-hidden="true"></label>
+
+    {%block content%}
+
+    {%endblock%}
+</body>
+</html>
