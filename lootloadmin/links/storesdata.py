@@ -3,7 +3,7 @@ from config import supabase
 
 def get_links():
     try:
-        response = supabase.table("links").select("*").execute()
+        response = supabase.table("links").select("*, store(store_name)").execute()
         return jsonify(response.data), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500

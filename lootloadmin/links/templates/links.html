@@ -9,10 +9,10 @@
 <main class="content">
   <div class="page-head">
     <div>
-      <h1 class="page-title">Stores</h1>
-      <p class="page-sub">Manage the stores listed on your platform.</p>
+      <h1 class="page-title">Links</h1>
+      <p class="page-sub">Manage the links listed on your platform.</p>
     </div>
-    <a href="/stores/add" class="btn btn-primary btn-add">+ Add store</a>
+    <a href="/links/add" class="btn btn-primary btn-add">+ Add link</a>
   </div>
 
 
@@ -20,25 +20,34 @@
     <table>
       <thead>
         <tr>
-          <th>Store name</th>
-
+          <th>Store Name</th>
+          <th>Link URL</th>
           <th class="col-actions">Actions</th>
         </tr>
       </thead>
 
 
       <tbody>
-        {%for store in stores%}
+        {%for link in links%}
         <tr>
           <td>
-            <div class="store-cell"><span class="store-icon" role="img" aria-label="Myntra logo"><img
-                  src="{{store.store_icon}}" width="32" height="32" alt=""></span><span
-                class="store-name">{{store.store_name | title}}</span></div>
+            <div class="link-cell">
+              
+              <span class="link-name">{{link.store.store_name | title}}</span>
+              
+            </div>
+          </td>
+          <td>
+            <div class="link-cell">
+              
+              
+              <span class="link-name">{{link.url | title}}</span>
+            </div>
           </td>
           <td class="col-actions">
             <div class="actions">
-              <a href="/stores/update/{{store.id}}" class="btn btn-primary">Update</a>
-              <a href="/stores/delete/{{store.id}}" class="btn btn-danger">Delete</a>
+              <a href="/links/update/{{link.id}}" class="btn btn-primary">Update</a>
+              <a href="/links/delete/{{link.id}}" class="btn btn-danger">Delete</a>
             </div>
           </td>
         </tr>
