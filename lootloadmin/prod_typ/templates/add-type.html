@@ -1,0 +1,26 @@
+{%extends"base.html" %}
+{%block seo%}
+  <title>Add store · Admin Panel</title>
+  <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+{%endblock%}
+{%block content%}
+  <main class="content">
+    <h1 class="page-title">Add Link</h1>
+    <p class="page-sub">Create a new link with a name and icon.</p>
+
+    <div class="panel form-panel">
+      <form action="/links/add" method="post">
+        <div class="field">
+          <label for="store-name">Link Name</label>
+          <input type="text" id="store-name" name="store_name" placeholder="e.g. Myntra" required>
+        </div>
+        <div class="field">
+          <label for="icon-url">Icon URL</label>
+          <input type="url" id="icon-url" name="icon_url" placeholder="https://example.com/logo.png">
+          <p class="field-hint">Link to a rectangular logo image.</p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-submit">Submit</button>
+      </form>
+    </div>
+  </main>
+{%endblock%}

@@ -36,6 +36,12 @@
                 Links
       </a>
     </li>
+    <li>
+      <a href="{{ url_for('prod_typ') }}"
+               {% if request.endpoint == 'prod_typ' %}aria-current="page"{% endif %}>
+                Types
+      </a>
+    </li>
   </ul>
 </nav>
 
